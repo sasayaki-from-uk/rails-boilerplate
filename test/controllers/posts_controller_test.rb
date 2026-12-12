@@ -19,14 +19,11 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "should create post" do
   test "should create post scoped to current organization" do
     assert_difference("Post.count") do
-      post posts_url, params: { post: { content: @post.content, title: @post.title } }
       post posts_url, params: { post: { content: "New content", title: "New Title" } }
     end
 
-    assert_redirected_to post_url(Post.last)
     created_post = Post.last
     assert_equal @post.organization, created_post.organization
     assert_redirected_to post_url(created_post)

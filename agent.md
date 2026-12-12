@@ -1,7 +1,7 @@
 # AI Developer Assistant Guardrails & Conventions
 
 ## 1. Environment & Execution Guardrails
-- **Framework:** We are building an application with Ruby 3.4.5 and Ruby on Rails 8.1.3.
+- **Framework:** We are building an application with Ruby 4.0.10 and Ruby on Rails 8.1.4.1.
 - **Commands:** Always use the local app binstubs (e.g., `bin/rails db:migrate`, `bin/bundle`) instead of global system commands.
 - **Database Lifecycle:** When generating models or scaffolds, always execute matching migrations via `bin/rails db:migrate` immediately.
 - **Safety & Destructive Actions:** Do NOT execute destructive terminal commands (such as `rm -rf`) outside of the `tmp/` or `log/` directories. Prompt for human confirmation if a destructive filesystem action is required.

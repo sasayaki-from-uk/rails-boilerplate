@@ -1,6 +1,6 @@
 # My Rails App
 
-A modern, multi-tenant SaaS application boilerplate built with **Ruby 3.4.5** and **Ruby on Rails 8.1.3**.
+A modern, multi-tenant SaaS application boilerplate built with **Ruby 4.0.10** and **Ruby on Rails 8.1.4.1**.
 
 The platform is designed around a multi-tenant workspace model (similar to GitHub, Linear, or Vercel), featuring individual personal workspaces, multi-user team organizations, role-based access control (RBAC), and Markdown-powered posts with live Hotwire Turbo previews.
 
@@ -37,8 +37,8 @@ The platform is designed around a multi-tenant workspace model (similar to GitHu
 
 | Layer | Technology |
 | :--- | :--- |
-| **Language** | Ruby 3.4.5 (`.ruby-version`) |
-| **Framework** | Ruby on Rails 8.1.3 |
+| **Language** | Ruby 4.0.10 (`.ruby-version`) |
+| **Framework** | Ruby on Rails 8.1.4.1 |
 | **Database** | PostgreSQL 16+ |
 | **Styling** | Tailwind CSS (`tailwindcss-rails`) |
 | **Frontend** | Hotwire (Turbo 8 & Stimulus 3), Import Maps |
@@ -51,7 +51,7 @@ The platform is designed around a multi-tenant workspace model (similar to GitHu
 
 ## Prerequisites
 
-- **Ruby:** 3.4.5 (managed via `rbenv`, `asdf`, or `chruby`)
+- **Ruby:** 4.0.10 (managed via `rbenv`, `asdf`, or `chruby`)
 - **PostgreSQL:** 16+
 - **Docker / Dev Containers (Optional):** Pre-configured Dev Container environment (`.devcontainer/`) including PostgreSQL and Selenium for automated browser testing.
 

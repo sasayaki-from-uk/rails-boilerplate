@@ -7,7 +7,10 @@ class PostsTest < ApplicationSystemTestCase
     visit new_session_url
     fill_in "email_address", with: @user.email_address
     fill_in "password", with: "password"
-    click_on "Sign in"
+    click_button "Sign in"
+    find(".navbar-start .dropdown > button").click
+    click_button @post.organization.name
+    assert_text "Switched to #{@post.organization.name}"
   end
 
   test "visiting the index" do
@@ -19,7 +22,7 @@ class PostsTest < ApplicationSystemTestCase
     visit posts_url
     click_on "New post"
 
-    fill_in "Content", with: @post.content
+    fill_in "post_content", with: @post.content
     fill_in "Title", with: @post.title
     click_on "Create Post"
 
@@ -31,7 +34,7 @@ class PostsTest < ApplicationSystemTestCase
     visit post_url(@post)
     click_on "Edit this post", match: :first
 
-    fill_in "Content", with: @post.content
+    fill_in "post_content", with: @post.content
     fill_in "Title", with: @post.title
     click_on "Update Post"
 
