@@ -1,0 +1,9 @@
+Hello!
+
+<%= @invited_by.email_address %> has invited you to join the <%= @organization.name %> organization as a <%= @invitation.role.capitalize %>.
+
+Accept your invitation by clicking the link below:
+<%= invitation_url(@invitation.token) %>
+
+This invitation link will expire in 14 days.
+If you did not expect this invitation, you can safely ignore this email.

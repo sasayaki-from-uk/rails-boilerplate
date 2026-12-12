@@ -1,0 +1,158 @@
+<div class="w-full max-w-4xl mx-auto py-8 space-y-8">
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <div>
+      <div class="flex items-center gap-2 mb-1">
+        <%= link_to organizations_path, class: "text-sm text-base-content/60 hover:underline" do %>
+          &larr; All Organizations
+        <% end %>
+      </div>
+      <h1 class="text-2xl font-bold">Team Members</h1>
+      <p class="text-sm text-base-content/70">Manage people who have access to <strong><%= @organization.name %></strong></p>
+    </div>
+
+    <% if @organization.admin?(Current.user) %>
+      <button onclick="invite_modal.showModal()" class="btn btn-primary btn-sm gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+        </svg>
+        <span>Invite Member</span>
+      </button>
+    <% end %>
+  </div>
+
+  <!-- Active Members Card -->
+  <div class="card bg-base-100 border border-base-200 shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-base-200 bg-base-200/50 flex items-center justify-between">
+      <h2 class="font-semibold">Active Members (<%= @memberships.size %>)</h2>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="table w-full">
+        <thead>
+          <tr class="text-xs text-base-content/60 border-b border-base-200">
+            <th>User</th>
+            <th>Role</th>
+            <th>Joined</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @memberships.each do |membership| %>
+            <tr class="hover:bg-base-200/40 transition-colors">
+              <td class="flex items-center gap-3 py-3">
+                <div class="avatar placeholder">
+                  <div class="bg-neutral text-neutral-content rounded-full w-8 text-xs font-semibold uppercase">
+                    <%= membership.user.email_address[0..1] %>
+                  </div>
+                </div>
+                <div>
+                  <div class="font-medium text-sm">
+                    <%= membership.user.email_address %>
+                    <% if membership.user == Current.user %>
+                      <span class="badge badge-xs badge-ghost ml-1">You</span>
+                    <% end %>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <% if @organization.admin?(Current.user) && !membership.owner? && membership.user != Current.user %>
+                  <%= form_with model: [@organization, membership], method: :patch, class: "inline-block" do |f| %>
+                    <%= f.select :role, [["Admin", "admin"], ["Member", "member"]], {}, class: "select select-bordered select-xs", onchange: "this.form.requestSubmit()" %>
+                  <% end %>
+                <% else %>
+                  <span class="badge badge-sm <%= membership.owner? ? 'badge-primary' : (membership.admin? ? 'badge-secondary' : 'badge-ghost') %>">
+                    <%= membership.role.capitalize %>
+                  </span>
+                <% end %>
+              </td>
+
+              <td class="text-xs text-base-content/60">
+                <%= membership.created_at.strftime("%b %d, %Y") %>
+              </td>
+
+              <td class="text-right">
+                <% if membership.user == Current.user %>
+                  <% unless membership.owner? %>
+                    <%= button_to "Leave Organization", organization_membership_path(@organization, membership), method: :delete, data: { turbo_confirm: "Are you sure you want to leave this organization?" }, class: "btn btn-ghost btn-xs text-error" %>
+                  <% end %>
+                <% elsif @organization.admin?(Current.user) && !membership.owner? %>
+                  <%= button_to "Remove", organization_membership_path(@organization, membership), method: :delete, data: { turbo_confirm: "Remove #{membership.user.email_address} from #{@organization.name}?" }, class: "btn btn-ghost btn-xs text-error" %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pending Invitations Card -->
+  <% if @invitations.any? %>
+    <div class="card bg-base-100 border border-base-200 shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-base-200 bg-base-200/50">
+        <h2 class="font-semibold">Pending Invitations (<%= @invitations.size %>)</h2>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="table w-full">
+          <thead>
+            <tr class="text-xs text-base-content/60 border-b border-base-200">
+              <th>Invited Email</th>
+              <th>Role</th>
+              <th>Invited By</th>
+              <th>Expires In</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @invitations.each do |invite| %>
+              <tr class="hover:bg-base-200/40">
+                <td class="font-medium text-sm py-3"><%= invite.email %></td>
+                <td><span class="badge badge-sm badge-outline"><%= invite.role.capitalize %></span></td>
+                <td class="text-xs text-base-content/70"><%= invite.invited_by.email_address %></td>
+                <td class="text-xs text-base-content/60"><%= time_ago_in_words(invite.expires_at) %></td>
+                <td class="text-right">
+                  <% if @organization.admin?(Current.user) %>
+                    <%= button_to "Revoke", organization_invitation_path(@organization, invite), method: :delete, data: { turbo_confirm: "Revoke invitation for #{invite.email}?" }, class: "btn btn-ghost btn-xs text-error" %>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Invite Member Modal -->
+  <% if @organization.admin?(Current.user) %>
+    <dialog id="invite_modal" class="modal">
+      <div class="modal-box">
+        <form method="dialog">
+          <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+        </form>
+        <h3 class="font-bold text-lg mb-2">Invite a Team Member</h3>
+        <p class="text-sm text-base-content/70 mb-4">An email will be sent with an invitation link to join <strong><%= @organization.name %></strong>.</p>
+
+        <%= form_with model: [@organization, @new_invitation], class: "space-y-4" do |f| %>
+          <div class="form-control">
+            <%= f.label :email, "Email Address", class: "label label-text font-medium" %>
+            <%= f.email_field :email, placeholder: "teammate@company.com", class: "input input-bordered w-full", required: true %>
+          </div>
+
+          <div class="form-control">
+            <%= f.label :role, "Role", class: "label label-text font-medium" %>
+            <%= f.select :role, [["Member (can view and create resources)", "member"], ["Admin (can manage team and settings)", "admin"]], {}, class: "select select-bordered w-full" %>
+          </div>
+
+          <div class="modal-action">
+            <button type="button" onclick="invite_modal.close()" class="btn btn-ghost btn-sm">Cancel</button>
+            <%= f.submit "Send Invitation", class: "btn btn-primary btn-sm" %>
+          </div>
+        <% end %>
+      </div>
+    </dialog>
+  <% end %>
+</div>

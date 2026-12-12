@@ -1,0 +1,16 @@
+pending_invite:
+  organization: one
+  invited_by: one
+  email: newuser@example.com
+  role: member
+  token: valid_token_123
+  expires_at: <%= 7.days.from_now %>
+
+expired_invite:
+  organization: one
+  invited_by: one
+  email: expired@example.com
+  role: member
+  token: expired_token_123
+  expires_at: <%= 2.days.ago %>
+

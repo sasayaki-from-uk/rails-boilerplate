@@ -1,0 +1,61 @@
+<div class="w-full max-w-4xl mx-auto py-6">
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-2xl font-bold">Your Organizations</h1>
+      <p class="text-sm text-base-content/70">Organizations you own or are a member of</p>
+    </div>
+    <%= link_to new_organization_path, class: "btn btn-primary btn-sm gap-2" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      <span>New Organization</span>
+    <% end %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <% @organizations.each do |org| %>
+      <% is_active = org.id == current_organization&.id %>
+      <div class="card bg-base-100 border border-base-200 shadow-sm hover:shadow-md transition-shadow">
+        <div class="card-body p-5">
+          <div class="flex items-start justify-between">
+            <div>
+              <h2 class="card-title text-lg">
+                <%= org.name %>
+                <% if org.personal? %>
+                  <span class="badge badge-sm badge-ghost">Personal</span>
+                <% end %>
+              </h2>
+              <div class="text-xs text-base-content/60 mt-1 flex items-center gap-2">
+                <span>Role: <strong class="capitalize"><%= org.role_for(Current.user) %></strong></span>
+                <span>•</span>
+                <span><%= pluralize(org.memberships.count, "member") %></span>
+              </div>
+            </div>
+
+            <% if is_active %>
+              <span class="badge badge-success gap-1 text-xs">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Active
+              </span>
+            <% end %>
+          </div>
+
+          <div class="card-actions justify-between items-center mt-6 pt-3 border-t border-base-200">
+            <div class="flex items-center gap-2">
+              <%= link_to "Members", organization_memberships_path(org), class: "btn btn-ghost btn-xs" %>
+              <% if org.admin?(Current.user) %>
+                <%= link_to "Settings", edit_organization_path(org), class: "btn btn-ghost btn-xs" %>
+              <% end %>
+            </div>
+
+            <% unless is_active %>
+              <%= button_to "Switch to this Org", switch_organization_path(org), method: :post, class: "btn btn-outline btn-primary btn-xs" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+membership_one_acme:
+  user: one
+  organization: one
+  role: owner
+
+membership_one_personal:
+  user: one
+  organization: personal_one
+  role: owner
+
+membership_two_acme:
+  user: two
+  organization: one
+  role: member
+
+membership_two_beta:
+  user: two
+  organization: two
+  role: owner
+

@@ -1,0 +1,15 @@
+one:
+  name: "Acme Corp"
+  slug: "acme-corp"
+  personal: false
+
+two:
+  name: "Beta Inc"
+  slug: "beta-inc"
+  personal: false
+
+personal_one:
+  name: "One's Personal"
+  slug: "ones-personal"
+  personal: true
+

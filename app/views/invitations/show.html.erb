@@ -1,0 +1,41 @@
+<div class="w-full max-w-md mx-auto py-12">
+  <div class="card bg-base-100 border border-base-200 shadow-md">
+    <div class="card-body p-8 text-center space-y-4">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary/10 text-primary mx-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+        </svg>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold">You're Invited!</h2>
+        <p class="text-sm text-base-content/70 mt-1">
+          <strong><%= @invitation.invited_by.email_address %></strong> invited you to join
+        </p>
+        <p class="text-xl font-semibold text-primary mt-1">
+          <%= @invitation.organization.name %>
+        </p>
+        <p class="text-xs text-base-content/60 mt-1">
+          Role: <span class="badge badge-sm badge-outline capitalize"><%= @invitation.role %></span>
+        </p>
+      </div>
+
+      <div class="divider my-2"></div>
+
+      <% if authenticated? %>
+        <p class="text-sm text-base-content/80">
+          You are signed in as <strong><%= Current.user.email_address %></strong>.
+        </p>
+        <%= button_to "Accept & Join Organization", accept_invitation_path(@invitation.token), method: :post, class: "btn btn-primary w-full" %>
+      <% else %>
+        <p class="text-sm text-base-content/80">
+          Create an account or sign in to accept this invitation.
+        </p>
+        <div class="space-y-2 pt-2">
+          <%= link_to "Sign up to Accept", new_registration_path, class: "btn btn-primary w-full" %>
+          <%= link_to "Sign in with existing account", new_session_path, class: "btn btn-outline w-full btn-sm" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

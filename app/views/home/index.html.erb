@@ -1,0 +1,122 @@
+<button class="btn btn-primary">Hello daisyUI!</button>
+<% if authenticated? %>
+  <div class="w-full max-w-5xl mx-auto py-8 space-y-8">
+    <!-- Welcome Banner -->
+    <div class="card bg-gradient-to-r from-primary to-secondary text-primary-content shadow-md">
+      <div class="card-body p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <span class="badge badge-outline text-xs uppercase tracking-wider mb-2">Active Workspace</span>
+            <h1 class="text-3xl font-bold"><%= current_organization&.name %></h1>
+            <p class="text-sm opacity-90 mt-1">
+              Signed in as <strong><%= Current.user.email_address %></strong> •
+              Role: <strong class="capitalize"><%= current_organization&.role_for(Current.user) %></strong>
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <%= link_to organization_memberships_path(current_organization), class: "btn btn-sm btn-outline border-white/50 hover:border-white text-white gap-2" do %>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+              <span>Manage Team</span>
+            <% end %>
+            <%= link_to new_post_path, class: "btn btn-sm bg-white text-primary hover:bg-white/90 border-0 gap-2" do %>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>New Post</span>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<%= link_to 'Sign up', new_registration_path, class:"btn btn-primary" %>
+    <!-- Quick Stats Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="stat bg-base-100 border border-base-200 rounded-box shadow-sm">
+        <div class="stat-figure text-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+        </div>
+        <div class="stat-title text-xs font-semibold uppercase">Your Organizations</div>
+        <div class="stat-value text-2xl"><%= Current.user.organizations.count %></div>
+        <div class="stat-desc mt-1"><%= link_to "View all", organizations_path, class: "link link-hover text-primary" %></div>
+      </div>
+
+<%= link_to 'Sign in', new_session_path, class:"btn btn-primary" %>
+      <div class="stat bg-base-100 border border-base-200 rounded-box shadow-sm">
+        <div class="stat-figure text-secondary">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+        </div>
+        <div class="stat-title text-xs font-semibold uppercase">Team Members</div>
+        <div class="stat-value text-2xl"><%= current_organization&.memberships&.count || 0 %></div>
+        <div class="stat-desc mt-1"><%= link_to "Invite more", organization_memberships_path(current_organization), class: "link link-hover text-secondary" %></div>
+      </div>
+
+<%= link_to 'Sign out', session_path, method: :delete, data: {turbo_method: :delete}, class:"btn btn-primary" %>
+      <div class="stat bg-base-100 border border-base-200 rounded-box shadow-sm">
+        <div class="stat-figure text-accent">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div class="stat-title text-xs font-semibold uppercase">Scoped Posts</div>
+        <div class="stat-value text-2xl"><%= current_organization&.posts&.count || 0 %></div>
+        <div class="stat-desc mt-1"><%= link_to "View posts", posts_path, class: "link link-hover text-accent" %></div>
+      </div>
+    </div>
+
+    <!-- Recent Posts Section -->
+    <div class="card bg-base-100 border border-base-200 shadow-sm">
+      <div class="card-body p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="card-title text-lg">Recent Posts in <%= current_organization&.name %></h2>
+          <%= link_to "View all posts", posts_path, class: "text-sm text-primary hover:underline" %>
+        </div>
+
+        <% posts = current_organization ? current_organization.posts.order(created_at: :desc).limit(5) : [] %>
+        <% if posts.any? %>
+          <div class="divide-y divide-base-200">
+            <% posts.each do |post| %>
+              <div class="py-3 flex items-center justify-between">
+                <div>
+                  <%= link_to post.title, post, class: "font-semibold hover:text-primary transition-colors" %>
+                  <p class="text-xs text-base-content/60 mt-0.5"><%= time_ago_in_words(post.created_at) %> ago</p>
+                </div>
+                <%= link_to "Read", post, class: "btn btn-ghost btn-xs" %>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="text-center py-8 text-base-content/60 space-y-3">
+            <p>No posts created in this organization yet.</p>
+            <%= link_to "Create your first post", new_post_path, class: "btn btn-outline btn-sm" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% else %>
+  <!-- Landing Hero for Visitors -->
+  <div class="hero min-h-[70vh] flex items-center justify-center">
+    <div class="hero-content text-center max-w-2xl py-12">
+      <div>
+        <div class="badge badge-primary badge-outline mb-4">Modern SaaS Boilerplate</div>
+        <h1 class="text-5xl font-extrabold tracking-tight leading-tight">
+          Launch your next SaaS <br><span class="text-primary">10x faster</span>.
+        </h1>
+        <p class="py-6 text-base text-base-content/70">
+          Built with Ruby on Rails 8, Tailwind CSS, DaisyUI, and a battle-tested Multi-Tenant Architecture with Organizations, Roles, and Team Invitations.
+        </p>
+        <div class="flex items-center justify-center gap-4">
+          <%= link_to "Get Started Free", new_registration_path, class: "btn btn-primary" %>
+          <%= link_to "Sign In", new_session_path, class: "btn btn-outline" %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

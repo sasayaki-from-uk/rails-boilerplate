@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  content: MyText
+  organization: one
+  title: "Acme Announcement"
+  content: "Welcome to Acme Corp"
+
+two:
+  title: MyString
+  content: MyText
+  organization: two
+  title: "Beta Update"
+  content: "Beta Inc roadmap"

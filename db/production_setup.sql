@@ -1,0 +1,4 @@
+CREATE DATABASE blog_production;
+CREATE DATABASE blog_production_cache;
+CREATE DATABASE blog_production_queue;
+CREATE DATABASE blog_production_cable;
