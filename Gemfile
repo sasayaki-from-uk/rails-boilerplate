@@ -64,5 +64,5 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "commonmarker", "~> 2.6"
+gem "commonmarker", "~> 3.0"
 gem "requestjs-rails"
